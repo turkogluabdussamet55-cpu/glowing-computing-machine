@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>VetCore - Yönetim Paneli</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="panel-kapsayici">
+        
+        <div class="yan-menu">
+            <div class="logo-alani">
+                <h2>VETCORE</h2>
+                <p>Klinik Yönetim Sistemi</p>
+            </div>
+            
+            <div class="menu-linkleri">
+                <a href="panel.html" class="aktif-link">Ana Sayfa (Özet)</a>
+                <a href="#" onclick="modalAc()">Yeni Hasta Kaydı</a>
+                <a href="#">Randevu Yönetimi</a>
+                <a href="#">Aşı Takvimi</a>
+                <a href="#">Stok ve İlaç Takibi</a>
+                <a href="hakkimizda.html">Klinik Hakkında</a>
+                <a href="index.html" class="cikis-linki">Sistemden Çıkış Yap</a>
+            </div>
+        </div>
+
+        <div class="ana-ekran">
+            
+            <div class="ust-bilgi-bari">
+                <div class="arama-kutusu">
+                    <input type="text" id="aramaInput" placeholder="Çip No veya Hasta ID girin (Örn: TR-1023)">
+                    <button class="arama-btn" onclick="hastaSorgula()">Sorgula</button>
+                </div>
+                
+                <div class="sag-ust-araclar">
+                    <div class="bildirim-alani" onclick="bildirimKapatAc()">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="bildirim-sayi">2</span>
+                        
+                        <div class="bildirim-kutusu" id="bildirimKutusu">
+                            <h4>Son Bildirimler</h4>
+                            <ul>
+                                <li><strong>Sistem:</strong> Kuduz aşısı stoğu kritik seviyede!</li>
+                                <li><strong>Randevu:</strong> TR-0841 numaralı hastanın randevusu yaklaştı.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="hesap-bilgisi">
+                        <span class="kullanici-rol">Yönetici Paneli</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="bolum-basligi">Sistem Özeti</h3>
+            
+            <div class="istatistik-grid">
+                <div class="istatistik-karti">
+                    <div class="kart-baslik">Günlük Randevu</div>
+                    <div class="kart-deger">12</div>
+                    <div class="kart-alt-bilgi">Bekleyen 4 randevu var</div>
+                </div>
+                <div class="istatistik-karti">
+                    <div class="kart-baslik">Toplam Kayıtlı Hasta</div>
+                    <div class="kart-deger">340</div>
+                    <div class="kart-alt-bilgi">Sistemdeki aktif hastalar</div>
+                </div>
+                <div class="istatistik-karti uyari-karti">
+                    <div class="kart-baslik">Kritik Stok Uyarıları</div>
+                    <div class="kart-deger">2</div>
+                    <div class="kart-alt-bilgi">Azalan ilaçları kontrol edin</div>
+                </div>
+            </div>
+
+            <div class="alt-grid">
+                <div class="veri-kutusu tablo-kismi">
+                    <h4 class="kutu-basligi">Bugünkü Randevu Listesi</h4>
+                    <table class="veri-tablosu">
+                        <thead>
+                            <tr>
+                                <th>Saat</th>
+                                <th>Hasta ID</th>
+                                <th>Tür</th>
+                                <th>İşlem Nedeni</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:00</td>
+                                <td>#TR-1023</td>
+                                <td>Köpek</td>
+                                <td>Genel Muayene</td>
+                                <td><span class="durum-bekliyor">Bekliyor</span></td>
+                            </tr>
+                            <tr>
+                                <td>11:30</td>
+                                <td>#TR-0841</td>
+                                <td>Kedi</td>
+                                <td>Karma Aşı</td>
+                                <td><span class="durum-bekliyor">Bekliyor</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:15</td>
+                                <td>#TR-0992</td>
+                                <td>Kuş</td>
+                                <td>Gaga Kesimi</td>
+                                <td><span class="durum-tamam">Tamamlandı</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="veri-kutusu grafik-kismi">
+                    <h4 class="kutu-basligi">Klinik Hasta Dağılımı</h4>
+                    <canvas id="hastaGrafik"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="kayitModal" class="modal-arkasi">
+        <div class="modal-icerik">
+            <div class="modal-ust">
+                <h3>Sisteme Yeni Hasta Ekle</h3>
+                <span class="modal-kapat" onclick="modalKapat()">×</span>
+            </div>
+            <div class="modal-form">
+                <label>Hasta Adı</label>
+                <input type="text" placeholder="Örn: Max">
+                
+                <label>Hayvan Türü</label>
+                <select>
+                    <option>Köpek</option>
+                    <option>Kedi</option>
+                    <option>Kuş</option>
+                    <option>Egzotik</option>
+                </select>
+
+                <label>Sahip Adı Soyadı</label>
+                <input type="text" placeholder="Ad Soyad">
+
+                <button class="arama-btn" style="width: 100%; margin-top: 15px;" onclick="modalKapatBasarili()">Kaydı Tamamla</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hastaSorgula() {
+            var girilenDeger = document.getElementById("aramaInput").value.trim().toUpperCase();
+            girilenDeger = girilenDeger.replace("#", "");
+            var kayitliHastalar = ["TR-1023", "TR-0841", "TR-0992"];
+            if(kayitliHastalar.includes(girilenDeger)) {
+                window.location.href = "hasta-detay.html?id=" + girilenDeger;
+            } else {
+                alert("Sistemde '" + girilenDeger + "' numaralı kayıt bulunamadı! Lütfen geçerli bir ID giriniz.");
+            }
+        }
+
+        function bildirimKapatAc() {
+            var kutu = document.getElementById("bildirimKutusu");
+            if (kutu.style.display === "block") {
+                kutu.style.display = "none";
+            } else {
+                kutu.style.display = "block";
+            }
+        }
+
+        var modal = document.getElementById("kayitModal");
+        function modalAc() { modal.style.display = "flex"; }
+        function modalKapat() { modal.style.display = "none"; }
+        function modalKapatBasarili() {
+            alert("Yeni hasta kaydı başarıyla sisteme eklendi.");
+            modal.style.display = "none";
+        }
+
+        const ctx = document.getElementById('hastaGrafik');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Kedi', 'Köpek', 'Kuş', 'Diğer'],
+                datasets: [{
+                    data: [150, 120, 50, 20],
+                    backgroundColor: ['#3b82f6', '#2563eb', '#93c5fd', '#e2e8f0'],
+                    borderWidth: 0
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
+
+</body>
+</html>

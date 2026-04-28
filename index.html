@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş - VetCore Sistemleri</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body class="giris-arkaplan">
+
+    <div class="giris-kutu">
+        <div class="giris-logo">
+            <h1>VETCORE</h1>
+            <p>Dijital Klinik Yönetim ve Otomasyon Sistemi</p>
+        </div>
+
+        <div class="giris-butonlar">
+            <button class="btn-giris btn-hekim" onclick="window.location.href='panel.html'">
+                Klinik Personeli Girişi
+            </button>
+            
+            <button class="btn-giris btn-hasta" onclick="hastaUyari()">
+                Müşteri / Hasta Sahibi Portalı
+            </button>
+        </div>
+        
+        <div class="giris-alt-bilgi">
+            <p>VetCore Teknolojileri | Sürüm 2.0.0 | Güvenli Bağlantı</p>
+        </div>
+    </div>
+
+    <script>
+        function hastaUyari() {
+            alert("Müşteri Portalı altyapı çalışmaları devam etmektedir. Lütfen sunum için 'Klinik Personeli Girişi' butonunu kullanınız.");
+        }
+    </script>
+
+</body>
+</html>

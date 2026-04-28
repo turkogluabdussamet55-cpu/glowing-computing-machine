@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasta Detayı - VetCore</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+    <div class="panel-kapsayici">
+        
+        <div class="yan-menu">
+            <div class="logo-alani">
+                <h2>VETCORE</h2>
+                <p>Klinik Yönetim Sistemi</p>
+            </div>
+            <div class="menu-linkleri">
+                <a href="panel.html">Ana Sayfa (Özet)</a>
+                <a href="panel.html">Hasta ve Kayıt İşlemleri</a>
+                <a href="#">Randevu Yönetimi</a>
+                <a href="#">Aşı Takvimi</a>
+                <a href="#">Stok ve İlaç Takibi</a>
+                <a href="hakkimizda.html">Klinik Hakkında</a>
+                <a href="index.html" class="cikis-linki">Sistemden Çıkış Yap</a>
+            </div>
+        </div>
+
+        <div class="ana-ekran">
+            
+            <div class="ust-bilgi-bari">
+                <div class="arama-kutusu">
+                    <button class="arama-btn btn-geri" onclick="window.location.href='panel.html'">Geri Dön</button>
+                    <button class="arama-btn btn-yazdir" onclick="window.print()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="vertical-align: middle; margin-right:5px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        Raporu Yazdır / PDF
+                    </button>
+                </div>
+                <div class="hesap-bilgisi">
+                    <span class="kullanici-rol">Yönetici Paneli</span>
+                </div>
+            </div>
+
+            <h3 class="bolum-basligi">Hasta Bilgi Kartı</h3>
+
+            <div class="hasta-profil-alani">
+                <div class="profil-sol">
+                    <div class="hasta-resmi" id="d-ikon"></div>
+                    <h2 class="hasta-adi" id="d-isim">Yükleniyor...</h2>
+                    <p class="hasta-cins" id="d-tur">Yükleniyor...</p>
+                    <span class="durum-tamam">Sistemde Aktif</span>
+                </div>
+                
+                <div class="profil-sag">
+                    <h4>Kimlik ve Sahip Bilgileri</h4>
+                    <table class="bilgi-tablosu">
+                        <tr><td><strong>Sistem ID:</strong></td><td id="d-id">Yükleniyor...</td></tr>
+                        <tr><td><strong>Doğum Tarihi:</strong></td><td id="d-yas">Yükleniyor...</td></tr>
+                        <tr><td><strong>Cinsiyet:</strong></td><td id="d-cins">Yükleniyor...</td></tr>
+                        <tr><td><strong>Sahibi:</strong></td><td id="d-sahip">Yükleniyor...</td></tr>
+                        <tr><td><strong>İletişim:</strong></td><td id="d-tel">Yükleniyor...</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="veri-kutusu" style="margin-top: 30px;">
+                <h4 class="kutu-basligi">Son İşlemler ve Aşı Geçmişi</h4>
+                <table class="veri-tablosu">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>İşlem Türü</th>
+                            <th>Uygulanan İlaç/Aşı</th>
+                            <th>Sorumlu Hekim</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gecmis-tablosu">
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        var urlParams = new URLSearchParams(window.location.search);
+        var gelenId = urlParams.get('id');
+
+        var klinikVeritabani = {
+            "TR-1023": {
+                isim: "Karabaş", tur: "Golden Retriever (Köpek)",
+                yas: "12.05.2020 (3 Yaş)", cinsiyet: "Erkek (Kısır)", sahip: "Kayıtlı Müşteri 1", tel: "0555 *** ** 67",
+                gecmis: [
+                    {tarih: "15.02.2024", islem: "İç Dış Parazit Uygulaması", ilac: "Parazit Damlası", hekim: "Klinik Sorumlusu"},
+                    {tarih: "10.11.2023", islem: "Yıllık Karma Aşı", ilac: "Karma 1. Doz", hekim: "Uzman Hekim"}
+                ]
+            },
+            "TR-0841": {
+                isim: "Pamuk", tur: "Tekir (Kedi)",
+                yas: "04.08.2021 (2 Yaş)", cinsiyet: "Dişi", sahip: "Kayıtlı Müşteri 2", tel: "0532 *** ** 43",
+                gecmis: [
+                    {tarih: "20.03.2024", islem: "Kuduz Aşısı", ilac: "Kuduz Tek Doz", hekim: "Nöbetçi Hekim"}
+                ]
+            },
+            "TR-0992": {
+                isim: "Limon", tur: "Muhabbet Kuşu",
+                yas: "15.01.2023 (1 Yaş)", cinsiyet: "Erkek", sahip: "Kayıtlı Müşteri 3", tel: "0505 *** ** 90",
+                gecmis: [
+                    {tarih: "01.04.2024", islem: "Gaga ve Tırnak Kesimi", ilac: "Uygulanmadı", hekim: "Nöbetçi Hekim"}
+                ]
+            }
+        };
+
+        if(gelenId && klinikVeritabani[gelenId]) {
+            var veri = klinikVeritabani[gelenId];
+            document.getElementById("d-ikon").innerText = veri.isim.charAt(0);
+            document.getElementById("d-isim").innerText = veri.isim;
+            document.getElementById("d-tur").innerText = veri.tur;
+            document.getElementById("d-id").innerText = "#" + gelenId;
+            document.getElementById("d-yas").innerText = veri.yas;
+            document.getElementById("d-cins").innerText = veri.cinsiyet;
+            document.getElementById("d-sahip").innerText = veri.sahip;
+            document.getElementById("d-tel").innerText = veri.tel;
+
+            var tabloIcerigi = "";
+            for(var i = 0; i < veri.gecmis.length; i++) {
+                tabloIcerigi += "<tr>";
+                tabloIcerigi += "<td>" + veri.gecmis[i].tarih + "</td>";
+                tabloIcerigi += "<td>" + veri.gecmis[i].islem + "</td>";
+                tabloIcerigi += "<td>" + veri.gecmis[i].ilac + "</td>";
+                tabloIcerigi += "<td>" + veri.gecmis[i].hekim + "</td>";
+                tabloIcerigi += "</tr>";
+            }
+            document.getElementById("gecmis-tablosu").innerHTML = tabloIcerigi;
+
+        } else {
+            // Hatalı ID gelirse geri panele atsın
+            window.location.href = "panel.html";
+        }
+    </script>
+
+</body>
+</html>
